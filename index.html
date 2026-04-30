@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রফেশনাল ট্রেড লাইসেন্স ও বিজনেস ডাটাবেস সিস্টেম</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root { --primary: #004d40; --secondary: #00897b; --accent: #ff8f00; --bg: #f0f4f8; --text: #333; }
+        body { font-family: 'Noto Sans Bengali', sans-serif; background: var(--bg); margin: 0; padding: 0; color: var(--text); padding-bottom: 80px; }
+        
+        /* Header */
+        .app-header { background: var(--primary); color: white; padding: 25px 20px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .app-header h1 { margin: 0; font-size: 26px; }
+        .app-header p { margin: 8px 0 0; font-size: 15px; opacity: 0.9; }
+
+        .container { max-width: 1300px; margin: 30px auto; padding: 0 20px; display: grid; gap: 30px; }
+        
+        /* Cards & Sections */
+        .card { background: white; border-radius: 12px; padding: 25px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .card-header { border-bottom: 2px solid var(--secondary); padding-bottom: 15px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .card-header h2 { margin: 0; color: var(--primary); font-size: 20px; }
+
+        /* Form Styling */
+        details { border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 12px; overflow: hidden; background: #fff; }
+        summary { background: #f8fafc; padding: 15px 20px; font-weight: 700; cursor: pointer; user-select: none; color: #1e293b; font-size: 16px; border-bottom: 1px solid #e2e8f0; }
+        .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; padding: 20px; }
+        
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #475569; }
+        input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 14px; box-sizing: border-box; transition: 0.3s; }
+        input:focus, select:focus { border-color: var(--secondary); outline: none; box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.1); }
+        
+        /* Table Styling */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+        th, td { padding: 12px 15px; border: 1px solid #e2e8f0; text-align: left; }
+        th { background: var(--primary); color: white; font-weight: 600; }
+        tr:hover { background: #f8fafc; }
+        .action-btn { padding: 6px 12px; border: none; border-radius: 4px; color: white; cursor: pointer; font-size: 13px; margin-right: 5px; transition: 0.2s; }
+        .btn-edit { background: #3b82f6; }
+        .btn-delete { background: #ef4444; }
+        .action-btn:hover { opacity: 0.8; }
+
+        /* Sticky Action Bar */
+        .action-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 15px 20px; box-shadow: 0 -4px 15px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 15px; z-index: 1000; }
+        .main-btn { padding: 12px 24px; font-size: 15px; font-weight: 700; border: none; border-radius: 8px; color: white; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .main-btn:hover { transform: translateY(-2px); }
+
+        /* --- PERFECT A4 PDF CERTIFICATE STYLING --- */
+        .pdf-wrapper { display: flex; justify-content: center; background: #cbd5e1; padding: 40px 0; overflow-x: auto; }
+        #certificate-container {
+            width: 794px; /* Exact A4 width at 96 DPI */
+            height: 1123px; /* Exact A4 height at 96 DPI */
+            background: white;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border: 15px solid transparent;
+            border-image: repeating-linear-gradient(45deg, var(--primary), var(--primary) 10px, transparent 10px, transparent 20px) 20;
+            overflow: hidden; /* Prevents inside content from stretching the div */
+        }
+        
+        .cert-bg-watermark { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 100px; color: rgba(0, 77, 64, 0.04); font-weight: 900; white-space: nowrap; z-index: 0; pointer-events: none; }
+        
+        .cert-content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; }
+        
+        .c-header { text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 15px; margin-bottom: 20px; }
+        .c-header h2 { margin: 0 0 5px 0; color: #475569; font-size: 22px; }
+        .c-header h1 { margin: 0; font-size: 34px; color: var(--primary); font-weight: 900; }
+        
+        .c-info-row { display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 25px; background: #f8fafc; padding: 10px; border-radius: 5px; border: 1px solid #e2e8f0; }
+        .c-info-row span { color: #dc2626; font-size: 18px; }
+
+        .c-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px 30px; font-size: 16px; line-height: 1.5; flex-grow: 1; }
+        .c-full { grid-column: 1 / -1; }
+        .c-label { font-weight: bold; color: #334155; }
+        .c-val { border-bottom: 1px dotted #94a3b8; padding-left: 10px; color: #0f172a; font-weight: 600; }
+
+        .c-financials { width: 100%; border-collapse: collapse; margin-top: 25px; margin-bottom: 30px; }
+        .c-financials th, .c-financials td { border: 2px solid var(--primary); padding: 10px; text-align: center; }
+        .c-financials th { background: #f0fdfa; color: var(--primary); }
+
+        .c-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; padding-top: 20px; }
+        .qr-section { text-align: center; }
+        #qrcode { background: white; padding: 5px; border: 1px solid #ccc; display: inline-block; }
+        
+        .signature-box { text-align: center; font-weight: bold; }
+        .signature-line { border-top: 2px solid #000; width: 180px; margin-top: 50px; padding-top: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="app-header">
+    <h1><i class="fas fa-building"></i> পূর্ণাঙ্গ ট্রেড লাইসেন্স ও বিজনেস ম্যানেজমেন্ট সিস্টেম</h1>
+    <p>ডেটাবেস সংরক্ষণ, লাইভ প্রিভিউ, অটো QR কোড এবং নিখুঁত A4 সাইজ PDF ডাউনলোড</p>
+</div>
+
+<div class="container">
+    
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-database"></i> সংরক্ষিত প্রতিষ্ঠানের তালিকা</h2>
+            <span style="background: var(--accent); color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">মোট: <span id="dbCount">০</span></span>
+        </div>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>লাইসেন্স নং</th>
+                        <th>প্রতিষ্ঠানের নাম</th>
+                        <th>মালিকের নাম</th>
+                        <th>মোবাইল</th>
+                        <th>মেয়াদ উত্তীর্ণ</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="dataTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2><i class="fas fa-edit"></i> সম্পূর্ণ তথ্য প্রোফাইল ফর্ম</h2>
+            <span id="formMode" style="color: #ef4444; font-weight: bold;">(নতুন এন্ট্রি)</span>
+        </div>
+        
+        <input type="hidden" id="editId">
+
+        <div id="fullForm">
+            <details open>
+                <summary>১. ট্রেড লাইসেন্সের মূল তথ্য</summary>
+                <div class="grid-form">
+                    <div><label>লাইসেন্স নম্বর</label><input type="text" id="f_licNo" placeholder="উদাঃ TL-2026-001"></div>
+                    <div><label>ইস্যুর তারিখ</label><input type="date" id="f_issueDate"></div>
+                    <div><label>মেয়াদ উত্তীর্ণের তারিখ</label><input type="date" id="f_expDate"></div>
+                    <div><label>নবায়নের তারিখ</label><input type="date" id="f_renewDate"></div>
+                    <div><label>লাইসেন্স ফি পরিশোধের রশিদ নম্বর</label><input type="text" id="f_receipt"></div>
+                    <div><label>ইস্যুকারী কর্তৃপক্ষ</label><input type="text" id="f_auth" value="১৫ নং বড় হযরতপুর ইউনিয়ন পরিষদ"></div>
+                    <div><label>ওয়ার্ড নম্বর</label><input type="text" id="f_ward"></div>
+                    <div><label>লাইসেন্স ফি (৳)</label><input type="number" id="f_fee" value="3000"></div>
+                    <div><label>সাইনবোর্ড কর (৳)</label><input type="number" id="f_signTax" value="500"></div>
+                </div>
+            </details>
+
+            <details>
+                <summary>২. ব্যবসার মালিক / স্বত্বাধিকারীর তথ্য</summary>
+                <div class="grid-form">
+                    <div><label>মালিকের নাম (বাংলা)</label><input type="text" id="f_ownBn" value="মোঃ আসিফুজ্জামান"></div>
+                    <div><label>মালিকের নাম (ইংরেজি)</label><input type="text" id="f_ownEn" value="Md. Asifuzzaman"></div>
+                    <div><label>জাতীয় পরিচয়পত্র (NID)</label><input type="text" id="f_nid" value="4663331025"></div>
+                    <div><label>জন্ম তারিখ</label><input type="date" id="f_dob"></div>
+                    <div><label>পিতার নাম</label><input type="text" id="f_father" value="মুসা তালুকদার"></div>
+                    <div><label>মাতার নাম</label><input type="text" id="f_mother" value="মোছাঃ শাহানুরী বেগম"></div>
+                    <div style="grid-column: 1/-1;"><label>স্থায়ী ঠিকানা</label><input type="text" id="f_permAddr" value="সেরুডাঙ্গা, হাজীপাড়া, মিঠাপুকুর, রংপুর"></div>
+                    <div style="grid-column: 1/-1;"><label>বর্তমান ঠিকানা</label><input type="text" id="f_presAddr" value="সেরুডাঙ্গা, হাজীপাড়া, মিঠাপুকুর, রংপুর"></div>
+                    <div><label>মোবাইল (প্রধান)</label><input type="tel" id="f_mob1" value="01700000000"></div>
+                    <div><label>মোবাইল (বিকল্প)</label><input type="tel" id="f_mob2"></div>
+                    <div><label>ইমেইল</label><input type="email" id="f_email"></div>
+                    <div><label>শিক্ষাগত যোগ্যতা</label><input type="text" id="f_edu"></div>
+                    <div><label>পেশাদার অভিজ্ঞতা (বছর)</label><input type="number" id="f_exp" value="4"></div>
+                </div>
+            </details>
+
+            <details>
+                <summary>৩. প্রতিষ্ঠানের পরিচিতি ও ঠিকানা</summary>
+                <div class="grid-form">
+                    <div><label>প্রতিষ্ঠানের নাম (বাংলা)</label><input type="text" id="f_bizBn" value="ই-ফাইলিং পেপারস"></div>
+                    <div><label>প্রতিষ্ঠানের নাম (ইংরেজি)</label><input type="text" id="f_bizEn" value="E-filing Papers"></div>
+                    <div style="grid-column: 1/-1;"><label>ব্যবসার ধরন / প্রকৃতি</label><input type="text" id="f_bizType" value="অনলাইন সেবা, আইটি সাপোর্ট এবং রিয়েল এস্টেট প্ল্যাটফর্ম"></div>
+                    <div><label>ব্যবসার শ্রেণি</label><select id="f_bizCat"><option>সেবা</option><option>বাণিজ্যিক</option><option>শিল্প</option></select></div>
+                    <div><label>প্রতিষ্ঠার তারিখ</label><input type="date" id="f_estDate"></div>
+                    <div><label>হোল্ডিং / প্লট নম্বর</label><input type="text" id="f_holding"></div>
+                    <div><label>রোড / গলি</label><input type="text" id="f_road"></div>
+                    <div><label>মৌজা / মহল্লা</label><input type="text" id="f_mouza" value="সেরুডাঙ্গা"></div>
+                    <div><label>ইউনিয়ন / সিটি</label><input type="text" id="f_union" value="১৫ নং বড় হযরতপুর ইউনিয়ন"></div>
+                    <div><label>উপজেলা</label><input type="text" id="f_thana" value="মিঠাপুকুর"></div>
+                    <div><label>জেলা</label><input type="text" id="f_dist" value="রংপুর"></div>
+                </div>
+            </details>
+
+            <details>
+                <summary>৪ - ১২. অন্যান্য সকল ব্যবসায়িক তথ্য</summary>
+                <div class="grid-form">
+                    <div><label>দোকানের আয়তন (বর্গফুট)</label><input type="number" id="f_area"></div>
+                    <div><label>মালিকানা</label><select id="f_ownership"><option>নিজস্ব</option><option>ভাড়া</option></select></div>
+                    <div><label>বিনিয়োগকৃত মূলধন</label><input type="number" id="f_capital"></div>
+                    <div><label>টিিন (TIN) নম্বর</label><input type="text" id="f_tin"></div>
+                    <div><label>ব্যাংক একাউন্ট</label><input type="text" id="f_bankAcc"></div>
+                    <div><label>আইনি ধরন</label><select id="f_legal"><option>একক মালিকানা</option><option>অংশীদারিত্ব</option></select></div>
+                    <div><label>কর্মচারী সংখ্যা</label><input type="number" id="f_empCount"></div>
+                    <div><label>প্রধান সেবা/পণ্য</label><input type="text" id="f_products"></div>
+                    <div><label>ফায়ার লাইসেন্স নম্বর</label><input type="text" id="f_fireLic"></div>
+                    <div><label>প্রথম লাইসেন্স সন</label><input type="text" id="f_firstYear"></div>
+                </div>
+            </details>
+
+            <details>
+                <summary>১৩ - ১৫. জরুরি যোগাযোগ, ডিজিটাল তথ্য ও অন্যান্য</summary>
+                <div class="grid-form">
+                    <div><label>জরুরি যোগাযোগ (নাম)</label><input type="text" id="f_emgName" value="শারমিন খাতুন"></div>
+                    <div><label>সম্পর্ক</label><input type="text" id="f_emgRel" value="স্ত্রী"></div>
+                    <div><label>নমিনির নাম</label><input type="text" id="f_nomName" value="শারমিন খাতুন"></div>
+                    <div><label>নমিনির NID</label><input type="text" id="f_nomNid"></div>
+                    <div style="grid-column: 1/-1; background:#fef2f2; padding:10px; border-radius:5px;"><label>সরকারি পোর্টাল পাসওয়ার্ড (গোপনীয়)</label><input type="password" id="f_password"></div>
+                    <div style="grid-column: 1/-1;"><label>CSR বা অন্যান্য তথ্য</label><textarea id="f_otherInfo" rows="2"></textarea></div>
+                </div>
+            </details>
+        </div>
+    </div>
+</div>
+
+<div class="pdf-wrapper">
+    <div id="certificate-container">
+        <div class="cert-bg-watermark">গণপ্রজাতন্ত্রী বাংলাদেশ</div>
+        
+        <div class="cert-content">
+            <div class="c-header">
+                <h2 id="p_auth">ইউনিয়ন পরিষদ / সিটি কর্পোরেশন</h2>
+                <h1>ট্রেড লাইসেন্স</h1>
+                <p style="margin: 5px 0 0; color: #64748b; font-weight: bold;">স্থানীয় সরকার (ইউনিয়ন পরিষদ) আইন অনুযায়ী</p>
+            </div>
+
+            <div class="c-info-row">
+                <div>লাইসেন্স নম্বর: <span id="p_licNo"></span></div>
+                <div>ইস্যুর তারিখ: <span id="p_issueDate"></span></div>
+            </div>
+
+            <div class="c-grid">
+                <div class="c-full"><span class="c-label">প্রতিষ্ঠানের নাম:</span> <span class="c-val" id="p_bizBn" style="font-size: 24px; color: var(--primary);"></span></div>
+                <div class="c-full"><span class="c-label">মালিকের নাম:</span> <span class="c-val" id="p_ownBn" style="font-size: 20px;"></span></div>
+                <div><span class="c-label">পিতার নাম:</span> <span class="c-val" id="p_father"></span></div>
+                <div><span class="c-label">মাতার নাম:</span> <span class="c-val" id="p_mother"></span></div>
+                <div><span class="c-label">জাতীয় পরিচয়পত্র (NID):</span> <span class="c-val" id="p_nid"></span></div>
+                <div><span class="c-label">মোবাইল নম্বর:</span> <span class="c-val" id="p_mob1"></span></div>
+                <div class="c-full"><span class="c-label">ব্যবসার ধরন:</span> <span class="c-val" id="p_bizType"></span></div>
+                <div class="c-full"><span class="c-label">প্রতিষ্ঠানের ঠিকানা:</span> <span class="c-val" id="p_address"></span></div>
+            </div>
+
+            <table class="c-financials">
+                <tr>
+                    <th>লাইসেন্স ফি</th>
+                    <th>সাইনবোর্ড কর</th>
+                    <th>ভ্যাট (১৫%)</th>
+                    <th>সর্বমোট আদায়কৃত অর্থ</th>
+                    <th>মেয়াদ উত্তীর্ণের তারিখ</th>
+                </tr>
+                <tr>
+                    <td>৳ <span id="p_fee">0</span></td>
+                    <td>৳ <span id="p_signTax">0</span></td>
+                    <td>৳ <span id="p_vat">0</span></td>
+                    <td style="font-size: 18px; font-weight: 900;">৳ <span id="p_total">0</span></td>
+                    <td style="color: #dc2626; font-weight: bold;"><span id="p_expDate"></span></td>
+                </tr>
+            </table>
+
+            <div class="c-footer">
+                <div class="qr-section">
+                    <div id="qrcode"></div>
+                    <div style="font-size: 11px; margin-top: 5px; font-weight: bold;">যাচাই করতে স্ক্যান করুন</div>
+                </div>
+                
+                <div class="signature-box">
+                    <div class="signature-line">আদায়কারী / পরিদর্শক</div>
+                </div>
+                <div class="signature-box">
+                    <div class="signature-line">চেয়ারম্যান / মেয়র</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="action-bar">
+    <button onclick="generatePreview()" class="main-btn" style="background: #0ea5e9;"><i class="fas fa-eye"></i> ১. প্রিভিউ তৈরি করুন</button>
+    <button onclick="saveToDatabase()" class="main-btn" style="background: #10b981;"><i class="fas fa-save"></i> ২. সার্ভারে সেভ করুন</button>
+    <button onclick="downloadA4PDF()" class="main-btn" style="background: #f43f5e;"><i class="fas fa-file-pdf"></i> ৩. PDF ডাউনলোড করুন</button>
+    <button onclick="clearForm()" class="main-btn" style="background: #64748b;"><i class="fas fa-redo"></i> নতুন ফর্ম</button>
+</div>
+
+<script>
+    // System Initialization
+    let database = JSON.parse(localStorage.getItem('TradeLicenseDB')) || [];
+    let qrcodeObj = null;
+
+    window.onload = () => {
+        const today = new Date().toISOString().split('T')[0];
+        if(!document.getElementById('f_issueDate').value) document.getElementById('f_issueDate').value = today;
+        let nextYear = new Date().getFullYear() + 1;
+        if(!document.getElementById('f_expDate').value) document.getElementById('f_expDate').value = `${nextYear}-06-30`;
+        
+        loadTable();
+        generatePreview();
+    };
+
+    // Format Date Function
+    function formatDate(dateStr) {
+        if(!dateStr) return "";
+        let parts = dateStr.split('-');
+        return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : dateStr;
+    }
+
+    // 1. Generate Preview & QR Code
+    function generatePreview() {
+        // Auto Generate Lic No if empty
+        if(document.getElementById('f_licNo').value === "") {
+            document.getElementById('f_licNo').value = `TL-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+        }
+
+        // Map text values
+        document.getElementById('p_auth').innerText = document.getElementById('f_auth').value;
+        document.getElementById('p_licNo').innerText = document.getElementById('f_licNo').value;
+        document.getElementById('p_issueDate').innerText = formatDate(document.getElementById('f_issueDate').value);
+        document.getElementById('p_expDate').innerText = formatDate(document.getElementById('f_expDate').value);
+        
+  
